@@ -1,6 +1,6 @@
 # RSCRIPT: call an R script from Stata.
 
-- Current version: `1.2.1 27sep2026`
+- Current version: `1.2.2 10dec2026`
 - Jump to: [`overview`](#overview) [`installation`](#installation) [`platforms`](#platforms) [`usage`](#usage) [`tutorial`](#tutorial) [`update history`](#update-history) [`authors`](#authors)
 
 -----------
@@ -21,7 +21,7 @@ net install rscript, from("https://raw.githubusercontent.com/reifjulian/rscript/
 
 ## Platforms
 
-`rscript` is compatible with Windows, Mac, and Linux when Stata is invoked in interactive mode (the usual case). In batch mode, `rscript` is compatible only with Mac and Linux. `rscript` [does not work in batch mode on Windows](https://github.com/reifjulian/rscript/issues/2).
+`rscript` is compatible with Windows, Mac, and Linux, in both interactive and batch mode. The one exception is batch mode on Windows, which requires Stata 17 (23aug2022 update) or newer, because [older versions of Stata for Windows ignore shell requests in batch mode](https://github.com/reifjulian/rscript/issues/2).
 
 ## Usage
 
@@ -116,6 +116,8 @@ Finally, we read in the results that were outputted from R into Stata and displa
 ![rscript output](images/stata_rscript_output.png)
 
 ## Update History
+* **December 10, 2026**
+  - `rscript` now works in batch mode on Stata for Windows, provided Stata is version 17 (23aug2022 update) or newer. Older versions, which ignore shell requests in batch mode, still break with an informative error message
 * **September 27, 2026**
   - `rscript` now breaks when R writes "Execution halted" to stderr, rather than when a line begins with "Error:". This fixes a bug where errors raised inside function calls (which R reports as "Error in f() : ...") were not detected (issue #12, thanks to @mle2718)
 * **March 30, 2025**

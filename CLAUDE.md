@@ -40,7 +40,7 @@ images/              Screenshots used in the README.
 - **Rscript path resolution order:** `rpath()` option, then global `RSCRIPT_PATH`, then OS-specific search (`/usr/local/bin/Rscript` and `/usr/bin/Rscript` on Mac/Unix; newest `C:/Program Files/R/R-?.?.?/bin/Rscript.exe` on Windows).
 - **Error detection:** a run is flagged as an error only when a stderr line starts with the case-sensitive string `Error:` (or stdout contains `fatal error`). Warnings and `tidyverse` namespace conflicts on stderr must not break. `force` suppresses the break.
 - **Locale:** shell calls set `LANG=C` (Unix/Mac) or `LANGUAGE=en` (Windows) so R's error strings are in English and parseable.
-- **Windows batch mode is unsupported** and exits early with an informative message; don't try to "fix" this (Stata ignores shell requests there).
+- **Windows batch mode** works only on Stata 17 (23aug2022 update) or newer. Older versions ignore `shell` requests in batch mode, so `rscript` exits early with an informative message there (version check uses `c(stata_version)` and `c(born_date)`).
 - **`async`:** Unix/Mac uses `nohup ... &` and returns the PID in `r(PID)` and appends to global `RSCRIPT_PID`; Windows uses `winexec` with no PID. `async` cannot be combined with `rversion()`.
 - **`~` paths:** expanded to absolute paths before calling the shell (Unix/Mac).
 - **Return codes** relied on by tests: 100 (no `using`), 601 (file/executable not found), 198 (invalid option or R error), 9 (version/package requirement not met).
