@@ -1,4 +1,5 @@
-*! rscript 1.2.1 27sep2026 by David Molitor and Julian Reif
+*! rscript 1.2.2 10dec2026 by David Molitor and Julian Reif
+* 1.2.2  batch mode on Windows is now supported for Stata 17 (23aug2022 update) and newer
 * 1.2.1  parse_stderr now breaks when a line begins with "Execution halted" rather than "Error:", so that errors raised inside function calls ("Error in f() : ...") are detected (GitHub issue #12)
 * 1.2    consolidated shell calls. For unix-based systems, return the PID.
 * 1.1.2  fixed bug that caused rscript to not break after errors when running on non-English installations.
@@ -24,10 +25,14 @@ program define rscript, rclass
   
 	local os = lower("`c(os)'")
   
-	* rscript does not work in batch mode on Stata for Windows because Stata ignores shell requests (as of Stata 17.0)
+	* Stata for Windows ignored shell requests in batch mode until the 23aug2022 update to Stata 17 (see "help whatsnew17")
+	* c(born_date) is the date of the executable, which precedes the update date. The preceding update was 28jul2022
 	if "`os'" == "windows" & "`c(mode)'" == "batch" {
-		di as error "rscript does not work in batch mode on Stata for Windows because Stata ignores shell requests in this setting"
-		exit 1
+		if c(stata_version) < 17 | (c(stata_version) < 18 & date("`c(born_date)'", "DMY") <= td(28jul2022)) {
+			di as error "rscript does not work in batch mode on this version of Stata for Windows because it ignores shell requests in this setting"
+			di as error "This limitation was removed in the 23aug2022 update to Stata 17. Update Stata, or run it in interactive mode."
+			exit 1
+		}
 	}
   
 	* User must specify a filename, unless rversion() was specified
